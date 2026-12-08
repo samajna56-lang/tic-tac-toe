@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.samajna56_lang.twa",
+        "sha256_cert_fingerprints": ["94:1F:A7:DE:67:DA:94:20:D5:ED:F4:6D:D7:D6:FE:10:29:F2:EF:58:EA:DF:39:08:96:17:A1:C5:40:D7:0D:8F"]
+      }
+    }]
