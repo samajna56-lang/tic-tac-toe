@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#00f3ff" />
+  <title>Neon Grid — Multiplayer Tic-Tac-Toe</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-512.png" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header>
+      <h1>NEON <span>GRID</span></h1>
+      <button id="sound-toggle" class="icon-btn" title="Toggle Sound">🔊</button>
+    </header>
+
+    <!-- LOBBY VIEW -->
+    <section id="lobby-view" class="card">
+      <div class="input-group">
+        <label for="player-name">Your Display Name</label>
+        <input type="text" id="player-name" placeholder="Enter nickname..." maxlength="15" />
+      </div>
+
+      <div class="menu-buttons">
+        <button id="btn-quick-match" class="btn primary">⚡ Quick Match</button>
+        <button id="btn-create-room" class="btn secondary">🔑 Create Private Room</button>
+        <button id="btn-vs-ai" class="btn accent">🤖 Play vs Neon AI</button>
+      </div>
+
+      <div class="join-room-box">
+        <input type="text" id="room-code-input" placeholder="6-CHAR CODE" maxlength="6" />
+        <button id="btn-join-room" class="btn outline">Join</button>
+      </div>
+      <p id="lobby-status" class="status-text"></p>
+    </section>
+
+    <!-- GAME VIEW -->
+    <section id="game-view" class="card hidden">
+      <div class="room-bar">
+        <span id="room-badge">ROOM: ------</span>
+        <button id="btn-copy-code" class="small-btn">Copy Code</button>
+        <button id="btn-leave" class="small-btn danger">Leave</button>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-box x-theme">
+          <span id="p1-name">Player X</span>
+          <strong id="score-x">0</strong>
+        </div>
+        <div class="score-box draw-theme">
+          <span>DRAWS</span>
+          <strong id="score-draw">0</strong>
+        </div>
+        <div class="score-box o-theme">
+          <span id="p2-name">Player O</span>
+          <strong id="score-o">0</strong>
+        </div>
+      </div>
+
+      <div id="turn-indicator" class="turn-banner">Waiting for opponent...</div>
+
+      <div id="board" class="board">
+        <div class="cell" data-index="0"></div>
+        <div class="cell" data-index="1"></div>
+        <div class="cell" data-index="2"></div>
+        <div class="cell" data-index="3"></div>
+        <div class="cell" data-index="4"></div>
+        <div class="cell" data-index="5"></div>
+        <div class="cell" data-index="6"></div>
+        <div class="cell" data-index="7"></div>
+        <div class="cell" data-index="8"></div>
+      </div>
+
+      <div id="reaction-overlay" class="reaction-overlay"></div>
+
+      <div class="reactions-bar">
+        <button class="react-btn" data-emoji="👋">👋</button>
+        <button class="react-btn" data-emoji="🔥">🔥</button>
+        <button class="react-btn" data-emoji="GG">GG</button>
+        <button class="react-btn" data-emoji="😅">😅</button>
+        <button class="react-btn" data-emoji="🤯">🤯</button>
+      </div>
+
+      <button id="btn-play-again" class="btn primary hidden">Play Again</button>
+    </section>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
